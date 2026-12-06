@@ -40,17 +40,24 @@
         <section id="books">
             <h2>Available Books</h2>
             <div class="card-grid">
-                <div class="card book-card">
-                    <h3>Whispers of the Pines</h3>
-                    <p>A journey through the silent groves where secrets are kept by the trees.</p>
-                </div>
-                <div class="card book-card">
-                    <h3>The Mossy Path</h3>
-                    <p>Finding oneself in the labyrinth of an ancient woodland.</p>
-                </div>
-                <div class="card book-card">
-                    <h3>Shadows in the Canopy</h3>
-                    <p>A collection of short stories exploring the twilight hours of the forest.</p>
+                <div class="card book-card" onclick="this.classList.toggle('expanded')">
+                    <h3 style="margin-bottom: 0.5rem;">Still There</h3>
+                    <p style="color: var(--accent); font-size: 0.85rem; margin-bottom: 1rem;">Click to reveal summary</p>
+                    
+                    <div class="summary-content">
+                        <p>Jim's life has been turned upside down. He was not aware of the numerous letters that were sent to him. It is unfortunate, however, that his wife was. These detailed letters proclaimed deep feelings for Jim. Letters that beckoned for his return. Let's just say, not long after he found out about these letters, that their marriage imploded.</p>
+                        <br>
+                        <p>This story really isn't about them. But it is where their story ends, and a new one begins, when Jim receives a mysterious package on his doorstep which inspires him to return to the place where it all began. The place where he once called home, long before, he ever met his now ex-wife. But what waits for him there might not exactly be what he expected.</p>
+                        <br>
+                        <p><strong style="color: var(--text);">This is the story of three lost souls.</strong></p>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="margin-bottom: 0.5rem;">• One needs to start a new life.</li>
+                            <li style="margin-bottom: 0.5rem;">• One longs to share her life.</li>
+                            <li>• And One, lives for the One that longs.</li>
+                        </ul>
+                    </div>
+
+                    <a href="https://www.amazon.com/Still-There-Stephan-Harder/dp/B0CV6NBQ8W/ref=tmm_pap_swatch_0?_encoding=UTF8&dib_tag=se&dib=eyJ2IjoiMSJ9.EBqtkTAlYlzdU_Rn0N07Ok02doZnhWQllcJFKN3Ky_84LetbJlDj6wagVNyi9lGIcfMnivKTD0cEOMGgk_pUOw.TDehflD_mSvJ7THspWMlqiYHWixARdWyu55Vw_2zk0o&qid=1796579092&sr=8-1#averageCustomerReviewsAnchor" target="_blank" class="amazon-btn" onclick="event.stopPropagation()">Buy on Amazon</a>
                 </div>
             </div>
         </section>
@@ -76,67 +83,65 @@
                 <p><a href="mailto:hello@stephanharder.com" style="color: var(--accent); text-decoration: none;">hello@stephanharder.com</a></p>
             </div>
         </section>
-
-        <script>
-            document.addEventListener('DOMContentLoaded', () => {
-                const navItems = document.querySelectorAll('.nav-item');
-                const sections = document.querySelectorAll('section');
-
-                // Smooth scrolling and active state
-                navItems.forEach(item => {
-                    item.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        const targetId = item.getAttribute('href').substring(1);
-                        const targetSection = document.getElementById(targetId);
-                        if (targetSection) {
-                            targetSection.scrollIntoView({ behavior: 'smooth' });
-                        }
-                    });
-                });
-
-                // Intersection Observer for fade-in effect
-                const observerOptions = {
-                    threshold: 0.1
-                };
-
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                        }
-                    });
-                }, observerOptions);
-
-                sections.forEach(section => {
-                    observer.observe(section);
-                });
-
-                // Update active nav link on scroll
-                window.addEventListener('scroll', () => {
-                    let current = '';
-                    sections.forEach(section => {
-                        const sectionTop = section.offsetTop;
-                        const sectionHeight = section.clientHeight;
-                        if (pageYOffset >= (sectionTop - 100)) {
-                            current = section.getAttribute('id');
-                        }
-                    });
-
-                    navItems.forEach(item => {
-                        item.classList.remove('active');
-                        if (item.getAttribute('href').substring(1) === current) {
-                            item.classList.add('active');
-                        }
-                    });
-                });
-            });
-        </script>
     </main>
 
     <footer class="footer">
         <p>&copy; 2026 Stephan Harder. All rights reserved.</p>
     </footer>
 
-    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('section');
+
+            // Smooth scrolling and active state
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = item.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Intersection Observer for fade-in effect
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Update active nav link on scroll
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 100)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href').substring(1) === current) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
