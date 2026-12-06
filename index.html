@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stephan Harder | Author</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Stephan Harder</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-item active">Home</a></li>
+                <li><a href="#biography" class="nav-item">Biography</a></li>
+                <li><a href="#books" class="nav-item">Books</a></li>
+                <li><a href="#news" class="nav-item">Latest News</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="app">
+        <section id="home" class="hero visible">
+            <h1>Stephan Harder</h1>
+            <p>Words woven from the heart of the forest.</p>
+        </section>
+
+        <section id="biography">
+            <h2>Biography</h2>
+            <div class="card">
+                <p>Stephan Harder is an author dedicated to exploring the intersection of nature, human emotion, and the quiet mysteries of the wild. Drawing inspiration from the deep woods and ancient landscapes, his writing seeks to ground readers in the stillness of the natural world.</p>
+                <p>With a background in environmental studies, Stephan brings a tactile, sensory depth to every narrative, ensuring that the setting is as much a character as the people within it.</p>
+            </div>
+        </section>
+
+        <section id="books">
+            <h2>Available Books</h2>
+            <div class="card-grid">
+                <div class="card book-card">
+                    <h3>Whispers of the Pines</h3>
+                    <p>A journey through the silent groves where secrets are kept by the trees.</p>
+                </div>
+                <div class="card book-card">
+                    <h3>The Mossy Path</h3>
+                    <p>Finding oneself in the labyrinth of an ancient woodland.</p>
+                </div>
+                <div class="card book-card">
+                    <h3>Shadows in the Canopy</h3>
+                    <p>A collection of short stories exploring the twilight hours of the forest.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="news">
+            <h2>Latest News</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>New Release Coming Soon</h3>
+                    <p>Stay tuned for the upcoming release of "The Silver Birch".</p>
+                </div>
+                <div class="card">
+                    <h3>Forest Retreat 2026</h3>
+                    <p>Join Stephan for a writing workshop in the heart of the Cascades this autumn.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Get in Touch</h2>
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <p>For inquiries, speaking engagements, or just to say hello, please reach out via email.</p>
+                <p><a href="mailto:hello@stephanharder.com" style="color: var(--accent); text-decoration: none;">hello@stephanharder.com</a></p>
+            </div>
+        </section>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const navItems = document.querySelectorAll('.nav-item');
+                const sections = document.querySelectorAll('section');
+
+                // Smooth scrolling and active state
+                navItems.forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = item.getAttribute('href').substring(1);
+                        const targetSection = document.getElementById(targetId);
+                        if (targetSection) {
+                            targetSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    });
+                });
+
+                // Intersection Observer for fade-in effect
+                const observerOptions = {
+                    threshold: 0.1
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, observerOptions);
+
+                sections.forEach(section => {
+                    observer.observe(section);
+                });
+
+                // Update active nav link on scroll
+                window.addEventListener('scroll', () => {
+                    let current = '';
+                    sections.forEach(section => {
+                        const sectionTop = section.offsetTop;
+                        const sectionHeight = section.clientHeight;
+                        if (pageYOffset >= (sectionTop - 100)) {
+                            current = section.getAttribute('id');
+                        }
+                    });
+
+                    navItems.forEach(item => {
+                        item.classList.remove('active');
+                        if (item.getAttribute('href').substring(1) === current) {
+                            item.classList.add('active');
+                        }
+                    });
+                });
+            });
+        </script>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Stephan Harder. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
