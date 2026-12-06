@@ -94,7 +94,6 @@
             const navItems = document.querySelectorAll('.nav-item');
             const sections = document.querySelectorAll('section');
 
-            // Smooth scrolling and active state
             navItems.forEach(item => {
                 item.addEventListener('click', (e) => {
                     e.preventDefault();
@@ -106,11 +105,7 @@
                 });
             });
 
-            // Intersection Observer for fade-in effect
-            const observerOptions = {
-                threshold: 0.1
-            };
-
+            const observerOptions = { threshold: 0.1 };
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -119,16 +114,12 @@
                 });
             }, observerOptions);
 
-            sections.forEach(section => {
-                observer.observe(section);
-            });
+            sections.forEach(section => observer.observe(section));
 
-            // Update active nav link on scroll
             window.addEventListener('scroll', () => {
                 let current = '';
                 sections.forEach(section => {
                     const sectionTop = section.offsetTop;
-                    const sectionHeight = section.clientHeight;
                     if (pageYOffset >= (sectionTop - 100)) {
                         current = section.getAttribute('id');
                     }
